@@ -50160,7 +50160,8 @@ async function runClocDiff({
       `--report-file=${reportPath}`
     ],
     {
-      cwd,
+      // Left out when unset: exec's options don't take an explicit undefined.
+      ...cwd !== void 0 && { cwd },
       listeners: {
         stdout: (data) => {
           output2 += data.toString();
@@ -50441,7 +50442,7 @@ function tallyDiff(report, globs) {
   return { byCategory, total };
 }
 
-// node_modules/.pnpm/ts-extras@2.0.0/node_modules/ts-extras/distribution/object-entries.js
+// node_modules/.pnpm/ts-extras@3.0.0/node_modules/ts-extras/distribution/object-entries.js
 var objectEntries = Object.entries;
 
 // src/utils/index.ts

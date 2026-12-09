@@ -185,8 +185,8 @@ importers:
         specifier: ^4
         version: 4.0.7
       ts-extras:
-        specifier: ^2
-        version: 2.0.0
+        specifier: ^3
+        version: 3.0.0
       zod:
         specifier: ^4
         version: 4.6.7
@@ -207,8 +207,8 @@ importers:
         specifier: ^4
         version: 4.23.15
       type-fest:
-        specifier: ^5
-        version: 5.10.0
+        specifier: ^6
+        version: 6.0.3
       typescript:
         specifier: ^7
         version: 7.0.2
@@ -957,8 +957,8 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
-  ts-extras@2.0.0:
-    resolution: {integrity: sha512-6Od/iEjnYLACBp0IwwMZHew1vO5/fB7DuCFsBO88mGc71Qh05nlH2gFPNytBKFlbCg7RAdShRtVcXnQpgeFFZQ==}
+  ts-extras@3.0.0:
+    resolution: {integrity: sha512-n3A9eyRX5Ka84sLdAT/pQl7crCg2E9oMZkx3mrunqh1zDXuK5LXHFUG5VTaljbb0jAdOQVikP3WEU+W0vaJm/Q==}
     engines: {node: '>=22'}
 
   tsx@4.23.15:
@@ -970,9 +970,9 @@ packages:
     resolution: {integrity: sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg==}
     engines: {node: '>=0.6.11 <=0.7.0 || >=0.7.3'}
 
-  type-fest@5.10.0:
-    resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
-    engines: {node: '>=20'}
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
@@ -1608,9 +1608,9 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  ts-extras@2.0.0:
+  ts-extras@3.0.0:
     dependencies:
-      type-fest: 5.10.0
+      type-fest: 6.0.3
 
   tsx@4.23.15:
     dependencies:
@@ -1620,7 +1620,7 @@ snapshots:
 
   tunnel@0.0.6: {}
 
-  type-fest@5.10.0:
+  type-fest@6.0.3:
     dependencies:
       tagged-tag: 1.0.0
 

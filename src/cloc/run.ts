@@ -131,7 +131,8 @@ export async function runClocDiff({
       `--report-file=${reportPath}`,
     ],
     {
-      cwd,
+      // Left out when unset: exec's options don't take an explicit undefined.
+      ...(cwd !== undefined && { cwd }),
       listeners: {
         stdout: (data) => {
           output += data.toString()

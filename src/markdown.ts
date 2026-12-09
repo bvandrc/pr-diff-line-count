@@ -304,7 +304,7 @@ export function renderMarkdown(
   {
     githubTotals: ghTotals,
     colorCounts = true,
-  }: { githubTotals?: GithubDiffTotals; colorCounts?: boolean } = {}
+  }: { githubTotals?: GithubDiffTotals | undefined; colorCounts?: boolean } = {}
 ): string {
   const lines = ['### PR Diff Line Count']
 

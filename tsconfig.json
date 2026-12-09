@@ -6,6 +6,7 @@
     "module": "ESNext",
     "target": "ESNext",
     "strict": true,
+    "exactOptionalPropertyTypes": true,
     "lib": ["esnext"],
     "esModuleInterop": true,
     "skipLibCheck": true,

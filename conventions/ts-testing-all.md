@@ -25,5 +25,5 @@ Builds on `./typescript.md`; follow it too. Holds for every TypeScript test suit
   - A helper that wraps one function and returns its result takes that function's name (`parse` for `parseConfig`), most of all where it's the function under test.
   - Exceptions happen, but never a bare noun (`list`, `row`), or a name a type or domain function already owns.
 - **Asserting on an object**: Consecutive `expect`s on one object's properties become one `expect(obj).toMatchObject({ ... })`, with `expect.any(Date)` and friends for values the test can't name. What a per-assertion message would have said goes in a line comment beside the property.
-- **Asserting over a list of values**: Loop rather than repeat the assertion, passing the value as the assertion message. A comment beside each input says why it's in the list.
+- **Asserting over a list of values**: Loop rather than repeat the assertion, passing the value as the assertion message. A comment on the same line as each input, after it, says why it's in the list (`'', // an empty param reads as 0`).
 - **Fixture TS types**: Build fixtures with the source's own types, never a looser local shape or an `as` cast; `satisfies` checks a literal without widening it. A value the types deliberately refuse gets `// @ts-expect-error` and a line on what it tests.

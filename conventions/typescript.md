@@ -10,7 +10,7 @@ Language-level rules, independent of framework or project. Framework-specific fi
 - **Exhaustive records**: Declare any record keyed by a union, constant or built at runtime, with `satisfies Record<UnionKeys, ValuesType>`, so a missing key is a type error.
 - **Comments/JSDoc**: Describe what and why from the caller's side, not the implementation or what the signature already says. 1–2 lines, no hedge prefixes.
 - **Tooling**
-  - **Linting and formatting**: Biome does both; no eslint or prettier. Shared rules live in `./biome.base.jsonc`, which the repo's `biome.json` extends. Put repo-specific settings in `biome.json`, never in the synced base.
+  - **Linting and formatting**: Biome does both; no eslint or prettier. Shared rules live in `./biome.base.jsonc`, which the repo's `biome.jsonc` extends. `.jsonc`, not `.json`, so its settings can carry comments saying why, as the base's do. Put repo-specific settings in `biome.jsonc`, never in the synced base.
   - **Format script**: `format` in `package.json`, run with the repo's package manager.
   - **Dependency ranges**: Unless told otherwise, a caret range down to the axis semver treats as breaking and no further (`^8` for 1.0+, `^0.45` for 0.x), unless a higher floor has been found to be needed. Trim the full `^8.23.1` installers write: the lockfile pins the build.
 - **Available packages**: Every TS repo should have these installed. Check them before writing your own.

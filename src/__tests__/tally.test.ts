@@ -196,18 +196,15 @@ describe('DEFAULT_CATEGORY_GLOBS', () => {
   }
 
   it.each([
-    // The fallback: an extensionless file and a language nothing here names.
-    ['scripts/release', 'source'],
+    ['scripts/release', 'source'], // the fallback: an extensionless file and a language nothing here names
     ['src/main/kotlin/App.kt', 'source'],
     ['client/src/lib/__tests__/storage.test.ts', 'tests'],
     ['playwright/e2e/tasks.spec.ts', 'tests'],
-    // Everything scripted in an e2e folder, not just the specs.
-    ['playwright/pages/login-page.ts', 'tests'],
+    ['playwright/pages/login-page.ts', 'tests'], // everything scripted in an e2e folder, not just the specs
     ['apps/web/playwright/components/Harness.tsx', 'tests'],
     ['cypress/support/commands.js', 'tests'],
     ['cypress/e2e/login.cy.ts', 'tests'],
-    // Only the scripts: a fixture's data is still config.
-    ['cypress/fixtures/user.json', 'config'],
+    ['cypress/fixtures/user.json', 'config'], // only the scripts: a fixture's data is still config
     ['pkg/thing_test.go', 'tests'],
     ['src/test/java/AppTest.java', 'tests'],
     ['tests/conftest.py', 'tests'],
@@ -219,12 +216,9 @@ describe('DEFAULT_CATEGORY_GLOBS', () => {
     ['pkg/store/testdata/golden.json', 'tests'],
     ['api/users/test_auth.py', 'tests'],
     ['api/users/auth_test.py', 'tests'],
-    // Also the precedence pair with tsconfig.json below: both are `**/*.json`,
-    // and generated is matched before config.
-    ['package-lock.json', 'generated'],
+    ['package-lock.json', 'generated'], // both this and tsconfig.json are `**/*.json`, and generated is matched before config
     ['go.sum', 'generated'],
-    // `**/*.lock` covers these and whatever lockfile a tool names next.
-    ['Cargo.lock', 'generated'],
+    ['Cargo.lock', 'generated'], // `**/*.lock` covers these and whatever lockfile a tool names next
     ['poetry.lock', 'generated'],
     ['flake.lock', 'generated'],
     ['migrations/0007_add_task_schedule.sql', 'generated'],
@@ -234,8 +228,7 @@ describe('DEFAULT_CATEGORY_GLOBS', () => {
     ['coverage/lcov-report/index.html', 'generated'],
     ['.next/server/pages/index.js', 'generated'],
     ['.terraform.lock.hcl', 'generated'],
-    // `target/` is Maven's and Cargo's alike.
-    ['target/debug/incremental/app.rs', 'generated'],
+    ['target/debug/incremental/app.rs', 'generated'], // `target/` is Maven's and Cargo's alike
     ['gradlew', 'generated'],
     ['gradle/wrapper/gradle-wrapper.properties', 'generated'],
     ['api/message.pb.cc', 'generated'],
@@ -255,8 +248,7 @@ describe('DEFAULT_CATEGORY_GLOBS', () => {
     ['.github/workflows/ci.yml', 'config'],
     ['Dockerfile', 'config'],
     ['infra/prod.tfvars', 'config'],
-    // Build definitions sit with Dockerfile rather than with source.
-    ['Makefile', 'config'],
+    ['Makefile', 'config'], // build definitions sit with Dockerfile rather than with source
     ['cmake/FindZstd.cmake', 'config'],
     ['pom.xml', 'config'],
     ['app/build.gradle.kts', 'config'],
@@ -271,15 +263,13 @@ describe('DEFAULT_CATEGORY_GLOBS', () => {
     ['mix.exs', 'config'],
     ['.nvmrc', 'config'],
     ['.tool-versions', 'config'],
-    // One `**/.*-version` glob stands in for the per-language pins.
-    ['.python-version', 'config'],
+    ['.python-version', 'config'], // one `**/.*-version` glob stands in for the per-language pins
     ['.ruby-version', 'config'],
     ['.java-version', 'config'],
     ['pyproject.toml', 'config'],
     ['setup.cfg', 'config'],
     ['setup.py', 'config'],
-    // `**/*.txt` is docs, minus the `!` globs for the ones that are settings.
-    ['requirements.txt', 'config'],
+    ['requirements.txt', 'config'], // `**/*.txt` is docs, minus the `!` globs for the ones that are settings
     ['requirements-dev.txt', 'config'],
     ['requirements/dev.txt', 'config'],
     ['runtime.txt', 'config'],

@@ -31,31 +31,19 @@ jobs:
         if: steps.cloc.outputs.outdated == 'true'
         run: pnpm build
 
+      # A second Monday on the same release updates the open pull request
+      # rather than opening another.
       - name: Open a pull request
         if: steps.cloc.outputs.outdated == 'true'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.cloc.outputs.version }}
-          PREVIOUS: ${{ steps.cloc.outputs.previous }}
-        run: |
-          branch="chore/cloc-$VERSION"
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/cloc-${{ steps.cloc.outputs.version }}
+          commit-message: 'fix: move cloc to v${{ steps.cloc.outputs.version }}'
+          title: 'fix: move cloc to v${{ steps.cloc.outputs.version }}'
+          labels: fix
+          body: |
+            cloc released v${{ steps.cloc.outputs.version }}; we were on v${{ steps.cloc.outputs.previous }}.
 
-          # A second Monday on the same release would otherwise fail the push.
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
-            echo "$branch already exists -- nothing to open."
-            exit 0
-          fi
+            `src/cloc/version.json` was rewritten whole -- version and checksum together, the checksum taken from the release asset itself -- and `dist/` rebuilt so the bundle carries the same release.
 
-          git config user.name 'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git switch -c "$branch"
-          git commit -am "fix: move cloc to v$VERSION"
-          git push -u origin "$branch"
-
-          gh pr create \
-            --title "fix: move cloc to v$VERSION" \
-            --body "cloc released v$VERSION; we were on v$PREVIOUS.
-
-          \`src/cloc/version.json\` was rewritten whole -- version and checksum together, the checksum taken from the release asset itself -- and \`dist/\` rebuilt so the bundle carries the same release.
-
-          Nothing here is trusted on faith: the Unit Tests job runs the real script against throwaway git repositories, so a release that changed how cloc counts turns this pull request red rather than quietly changing everyone's numbers. Read those results before merging."
+            Nothing here is trusted on faith: the Unit Tests job runs the real script against throwaway git repositories, so a release that changed how cloc counts turns this pull request red rather than quietly changing everyone's numbers. Read those results before merging.

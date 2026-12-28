@@ -12,11 +12,11 @@ import { cacheFile, downloadTool, find } from '@actions/tool-cache'
 import cloc from './version.json' with { type: 'json' }
 
 /**
- * The release we pin lives in `version.json` rather than here so that
- * `script/check-cloc-version.ts` can move it by rewriting data instead of
- * patching this file's source.
+ * Upstream's release script for the pinned cloc version, which lives in
+ * `version.json` so that `script/check-cloc-version.ts` can move it by
+ * rewriting data instead of patching this file's source.
  *
- * It is upstream's release script, pinned by URL and checksum, rather than the
+ * It is pinned by URL and checksum, rather than the
  * `cloc` npm package. That package's own version numbers are unrelated to the
  * tool's: installing `cloc@2.06` from the registry gets you cloc *1.86*, which
  * reads a rename as a whole file added plus a whole file deleted, overstating a

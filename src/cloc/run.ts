@@ -15,11 +15,11 @@ export const CHANGE_KINDS = ['added', 'modified', 'removed'] as const
 export type ChangeKind = (typeof CHANGE_KINDS)[number]
 
 /**
+ * One file's counts, failing the parse when a count stops being a number,
+ * since the alternative is a table of NaNs.
+ *
  * `loose()` on both levels: cloc adds fields between releases -- `nFiles` sits
  * beside the counts already -- and an addition is no reason to fail.
- *
- * A count that stops being a number is, since the alternative is a table of
- * NaNs.
  */
 const clocCountsSchema = z
   .object({
@@ -79,8 +79,9 @@ async function assertPerl(): Promise<void> {
 /**
  * Per-file limit on cloc's diffing.
  *
- * cloc's own default of 10s is far too low for a committed bundle: its diff cost climbs roughly quadratically, measured
- * here at 6s for 16k changed-heavy lines and 68s for 50k.
+ * cloc's own default of 10s is far too low for a committed bundle: its diff
+ * cost climbs roughly quadratically, measured here at 6s for 16k changed-heavy
+ * lines and 68s for 50k.
  *
  * Not unlimited, since cloc warns that a big file of repeated lines can take
  * `sdiff` hours -- and with the check below, too low now fails loudly rather
